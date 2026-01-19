@@ -1,0 +1,32 @@
+<script>
+function generateFields() {
+    const count = parseInt(document.getElementById('items_count').value) || 0;
+    const container = document.getElementById('items_container');
+    container.innerHTML = '';
+    
+    for (let i = 1; i <= count; i++) {
+        const fieldHTML = `
+            <h3>Вещь ${i}</h3>
+            <input type="number" name="price_${i}" placeholder="Цена" step="0.01">
+            <input type="number" name="amount_${i}" placeholder="За сколько штук" step="0.01">
+        `;
+        container.innerHTML += fieldHTML;
+    }
+}
+</script>
+
+<form method="POST">
+    <label>Цена пака:</label>
+    <input type="number" name="pack_price" step="0.01">
+    
+    <label>Количество предметов:</label>
+    <input type="number" id="items_count" name="items_count" oninput="generateFields()">
+    
+    <div id="items_container"></div>
+    
+    <button type="submit">Рассчитать</button>
+</form>
+
+{% if profit is not none %}
+    <h2>Итог: {{ profit }}</h2>
+{% endif %}
